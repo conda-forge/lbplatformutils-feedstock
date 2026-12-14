@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: lbplatformutils
-  version: "4.6.1"
+  version: "4.7.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/lbplatformutils-${{ version }}.tar.gz
-  sha256: 19a7a833b9274d30efa0afe8352604c24dbf0eadf0c4d7bade89ff9f3d26e51f
+  sha256: 07e2ef0159ae4ae1593129159d51040e8e8bd733a2aec72d9d9d6ca60c017c23
 
 build:
   number: 0
@@ -26,7 +26,8 @@ requirements:
   host:
     - pip
     - python ${{ python_min }}.*
-    - poetry
+    - hatchling
+    - hatch-vcs
   run:
     - python >=${{ python_min }}
 
@@ -34,7 +35,9 @@ tests:
   - python:
       imports:
         - LbPlatformUtils
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - requirements:
       run:
         - pip
@@ -48,11 +51,12 @@ tests:
 about:
   license: GPL-3.0-or-later
   license_file: LICENSE
-  summary: utilities from platform detection
+  summary: Detect the host platform and find which LHCb binary platforms it can run
   homepage: https://gitlab.cern.ch/lhcb-core/LbPlatformUtils
   repository: https://gitlab.cern.ch/lhcb-core/LbPlatformUtils
   documentation: https://gitlab.cern.ch/lhcb-core/LbPlatformUtils
 
 extra:
+  feedstock-name: lbplatformutils
   recipe-maintainers:
     - chrisburr
